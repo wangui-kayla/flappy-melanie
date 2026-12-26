@@ -10,6 +10,7 @@ size = Vector2(50, 50)
 
 [node name="Melanie" type="CharacterBody2D" unique_id=808701225]
 script = ExtResource("1_d4s3g")
+metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=379626700]
 modulate = Color(0.9999885, 0.13384798, 0.51310474, 1)

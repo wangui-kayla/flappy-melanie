@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c7ir4cdysl5in"]
+
+[ext_resource type="Script" uid="uid://mnrarl0uarua" path="res://pipe_pair.gd" id="1_nep78"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bec1m"]
+size = Vector2(90, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wehp7"]
+size = Vector2(90, 900)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_nuf67"]
+size = Vector2(90, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nep78"]
+size = Vector2(90, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bmsf8"]
+size = Vector2(20, 300)
+
+[node name="PipePair" type="Node2D" unique_id=1857194112]
+script = ExtResource("1_nep78")
+metadata/_edit_group_ = true
+
+[node name="TopPipe" type="Area2D" parent="." unique_id=34962571]
+
+[node name="Sprite2D" type="Sprite2D" parent="TopPipe" unique_id=266760120]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(0, -600)
+texture = SubResource("PlaceholderTexture2D_bec1m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPipe" unique_id=341840334]
+position = Vector2(0, -600)
+shape = SubResource("RectangleShape2D_wehp7")
+
+[node name="BottomPipe" type="Area2D" parent="." unique_id=110044222]
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomPipe" unique_id=840883520]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(0, 600)
+texture = SubResource("PlaceholderTexture2D_nuf67")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPipe" unique_id=2028807059]
+position = Vector2(0, 600)
+shape = SubResource("RectangleShape2D_nep78")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=1736380097]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=478184905]
+position = Vector2(35, 0)
+shape = SubResource("RectangleShape2D_bmsf8")
+
+[connection signal="body_entered" from="TopPipe" to="." method="_on_top_pipe_body_entered"]
+[connection signal="body_entered" from="BottomPipe" to="." method="_on_bottom_pipe_body_entered"]
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]
