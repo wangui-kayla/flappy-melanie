@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bjppbdhtjf2sl"]
+
+[ext_resource type="Script" uid="uid://2d1sh5bu6le7" path="res://melanie.gd" id="1_d4s3g"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_y32ns"]
+size = Vector2(50, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
+size = Vector2(50, 50)
+
+[node name="Melanie" type="CharacterBody2D" unique_id=808701225]
+script = ExtResource("1_d4s3g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=379626700]
+modulate = Color(0.9999885, 0.13384798, 0.51310474, 1)
+texture = SubResource("PlaceholderTexture2D_y32ns")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703131250]
+shape = SubResource("RectangleShape2D_0hol4")
